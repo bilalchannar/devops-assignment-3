@@ -44,3 +44,5 @@ Content type `application/json`, event: just the push event.
 The Jenkins job uses "GitHub hook trigger for GITScm polling".
 
 Pipeline trigger: first automated build test.
+
+Pipeline trigger test 2: job recreated via Jenkins API.
