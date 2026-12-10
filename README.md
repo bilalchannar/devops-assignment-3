@@ -52,3 +52,5 @@ Pipeline trigger test 3: verify email notification.
 Pipeline trigger test 4: verify email notification after SMTP password saved.
 
 Pipeline trigger test 5: verify email notification after Extended E-mail fix.
+
+Trigger build 6 - verify email fix (port 465 + SSL)
