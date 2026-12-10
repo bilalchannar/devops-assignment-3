@@ -42,3 +42,5 @@ Repository Settings → Webhooks → Add webhook:
 Payload URL `http://34.207.204.231:8080/github-webhook/`,
 Content type `application/json`, event: just the push event.
 The Jenkins job uses "GitHub hook trigger for GITScm polling".
+
+Pipeline trigger: first automated build test.
