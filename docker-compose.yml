@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: notes-db
+    environment:
+      MYSQL_ROOT_PASSWORD: devops123
+      MYSQL_DATABASE: notesdb
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pdevops123"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: ./app
+    container_name: notes-app
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: devops123
+      DB_NAME: notesdb
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
