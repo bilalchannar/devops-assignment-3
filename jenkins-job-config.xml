@@ -4,6 +4,9 @@
   <description>DevOps assignment (CSC336): Flask + MySQL notes app CI/CD pipeline — lint, build, containerized deployment, Selenium tests, email notification. Triggered by GitHub webhook on push.</description>
   <keepDependencies>false</keepDependencies>
   <properties>
+    <com.coravy.hudson.plugins.github.GithubProjectProperty plugin="github">
+      <projectUrl>https://github.com/bilalchannar/devops-assignment-3/</projectUrl>
+    </com.coravy.hudson.plugins.github.GithubProjectProperty>
     <org.jenkinsci.plugins.workflow.job.properties.PipelineTriggersJobProperty>
       <triggers>
         <com.cloudbees.jenkins.GitHubPushTrigger plugin="github"/>
