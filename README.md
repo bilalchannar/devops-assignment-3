@@ -48,3 +48,5 @@ Pipeline trigger: first automated build test.
 Pipeline trigger test 2: job recreated via Jenkins API.
 
 Pipeline trigger test 3: verify email notification.
+
+Pipeline trigger test 4: verify email notification after SMTP password saved.
