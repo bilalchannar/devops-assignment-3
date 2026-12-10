@@ -26,8 +26,23 @@ def get_connection():
 
 
 def init_db():
-    """Create the notes table if it does not exist yet."""
-    conn = get_connection()
+    """Create the notes table if it does not exist yet.
+
+    Retries the connection: on first boot the MySQL container may
+    still be initialising when the app container starts.
+    """
+    import time
+
+    last_exc = None
+    for _ in range(30):
+        try:
+            conn = get_connection()
+            break
+        except Exception as exc:  # noqa: BLE001 - retry until DB is ready
+            last_exc = exc
+            time.sleep(2)
+    else:
+        raise last_exc
     try:
         with conn.cursor() as cur:
             cur.execute(
