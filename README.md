@@ -46,3 +46,5 @@ The Jenkins job uses "GitHub hook trigger for GITScm polling".
 Pipeline trigger: first automated build test.
 
 Pipeline trigger test 2: job recreated via Jenkins API.
+
+Pipeline trigger test 3: verify email notification.
