@@ -1,2 +1,4 @@
 flask==3.0.3
 pymysql==1.1.1
+# Required by PyMySQL for MySQL 8's caching_sha2_password auth.
+cryptography==42.0.8
