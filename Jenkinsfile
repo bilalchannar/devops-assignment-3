@@ -39,11 +39,12 @@ pipeline {
         stage('Code Linting') {
             steps {
                 sh '''
-                    python3 -m pip install --quiet --break-system-packages flake8
+                    python3 -m venv .venv-lint
+                    .venv-lint/bin/pip install --quiet flake8
                     # Fail the build on real syntax errors / undefined names.
-                    python3 -m flake8 app --count --select=E9,F
+                    .venv-lint/bin/flake8 app --count --select=E9,F
                     # Full report (style issues included) for the record.
-                    python3 -m flake8 app --count --exit-zero --statistics | tee lint-report.txt
+                    .venv-lint/bin/flake8 app --count --exit-zero --statistics | tee lint-report.txt
                 '''
             }
         }
@@ -72,8 +73,8 @@ pipeline {
                         -e MYSQL_DATABASE=${DB_NAME} \
                         ${DB_IMAGE}
 
-                    # Wait until MySQL accepts connections.
-                    for i in $(seq 1 30); do
+                    # Wait until MySQL accepts connections (first init can be slow).
+                    for i in $(seq 1 60); do
                         if docker exec ${DB_CONTAINER} mysqladmin ping -h localhost -uroot -p${DB_PASSWORD} --silent; then
                             echo "MySQL is up."
                             break
@@ -124,16 +125,23 @@ pipeline {
             archiveArtifacts artifacts: 'lint-report.txt, test-reports/report.xml',
                                allowEmptyArchive: true
             junit allowEmptyResults: true, testResults: 'test-reports/report.xml'
-            emailext(
-                to: "${NOTIFY_EMAIL}",
-                subject: "Jenkins Build #${env.BUILD_NUMBER} - ${currentBuild.currentResult} - ${env.JOB_NAME}",
-                body: """Build Number: ${env.BUILD_NUMBER}
+            script {
+                // A mail failure (e.g. SMTP not configured yet) must not fail the build.
+                try {
+                    emailext(
+                        to: "${NOTIFY_EMAIL}",
+                        subject: "Jenkins Build #${env.BUILD_NUMBER} - ${currentBuild.currentResult} - ${env.JOB_NAME}",
+                        body: """Build Number: ${env.BUILD_NUMBER}
 Status: ${currentBuild.currentResult}
 Job: ${env.JOB_NAME}
 Build URL: ${env.BUILD_URL}
 Selenium test report (report.xml) is attached.""",
-                attachmentsPattern: 'test-reports/report.xml'
-            )
+                        attachmentsPattern: 'test-reports/report.xml'
+                    )
+                } catch (Exception e) {
+                    echo "Email notification failed (SMTP may be unconfigured): ${e.getMessage()}"
+                }
+            }
         }
     }
 }
