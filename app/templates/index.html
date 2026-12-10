@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My Notes — Flask + MySQL</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    form { margin-bottom: 24px; }
+    input, textarea { display: block; width: 100%; margin: 6px 0; padding: 8px; }
+    button { padding: 8px 16px; cursor: pointer; }
+    .note-item { border: 1px solid #ccc; border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; }
+    .note-item h3 { margin: 0 0 4px; }
+  </style>
+</head>
+<body>
+  <h1>My Notes</h1>
+
+  <form action="/add" method="post">
+    <input id="note-title" name="title" type="text" placeholder="Note title" required>
+    <textarea id="note-content" name="content" placeholder="Note content" rows="3"></textarea>
+    <button id="add-note-btn" type="submit">Add Note</button>
+  </form>
+
+  <div id="notes-list">
+    {% for note in notes %}
+    <div class="note-item" data-note-id="{{ note.id }}">
+      <h3 class="note-title">{{ note.title }}</h3>
+      <p class="note-content">{{ note.content }}</p>
+      <form action="/delete/{{ note.id }}" method="post">
+        <button class="delete-note-btn" type="submit">Delete</button>
+      </form>
+    </div>
+    {% else %}
+    <p id="no-notes">No notes yet. Add your first note above.</p>
+    {% endfor %}
+  </div>
+</body>
+</html>
